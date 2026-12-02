@@ -1,11 +1,16 @@
 hs = {}
+local st = obj.status
 if obj.metadata ~= nil and obj.metadata.deletionTimestamp ~= nil then
+  if st ~= nil and st.phrase == "Failed" then
+    hs.status = "Degraded"
+    hs.message = "Radius operation failed"
+    return hs
+  end
   hs.status = "Progressing"
   hs.message = "Cleanup in progress: removed from the desired template"
   return hs
 end
 
-local st = obj.status
 if st == nil or st.phrase == nil or st.phrase == "" then
   hs.status = "Progressing"
   hs.message = "Waiting for Radius"
